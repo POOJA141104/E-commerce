@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+    function logout() {
+        localStorage.removeItem("loggedIn");
+        alert("Logged out successfully!");
+        window.location.href = "login.html";
+    }
+</script>
+
+<body>
+    <div class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">ShopMart</div>
+                <div class="container">
+                    <input type="text" id="searchInput" placeholder="Type your search..." onkeyup="simpleSearch()" />
+                </div>
+                <div class="nav-links">
+                    <button class="admin-btn">🛒 View Cart</button>
+                    <div class="dropdown">
+                        <button class="dropdown-button">Products</button>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="showCategory('electronics')">📱 Electronics</a>
+                            <a href="#" onclick="showCategory('appliances')">🏠 Home Appliances</a>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="admin-btn">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="welcome-section" id="welcome">
+                <h1>Welcome to ShopMart</h1>
+                <p>Your one-stop destination for all shopping needs</p>
+
+                <h2 class="section-title" style="margin-top: 3rem;">Featured Products</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=400&fit=crop&crop=center" alt="iPhone 15 Pro" />
+                        </div>
+                        <div class="product-name">iPhone 15 Pro</div>
+                        <div class="product-price">₹1,29,900</div>
+                        <div class="product-description">Latest Apple smartphone with A17 Pro chip</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (15 available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('iPhone 15 Pro')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&h=400&fit=crop&crop=center" alt="Samsung Refrigerator" />
+                        </div>
+                        <div class="product-name">Samsung Refrigerator</div>
+                        <div class="product-price">₹45,990</div>
+                        <div class="product-description">Double door frost-free refrigerator</div>
+                        <div class="stock-info stock-low">
+                            <span class="stock-dot"></span>
+                            <span>Low Stock (3 left)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Samsung Refrigerator')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/speaker.jpg" alt="Bluetooth" />
+                        </div>
+                        <div class="product-name">Bluetooth Speaker</div>
+                        <div class="product-price">₹8,995</div>
+                        <div class="product-description">Enhanced Bass Sound Effects</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (25+ available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Bluetooth Speaker')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop&crop=center" alt="MacBook Pro" />
+                        </div>
+                        <div class="product-name">MacBook Pro</div>
+                        <div class="product-price">₹1,99,900</div>
+                        <div class="product-description">Powerful laptop for professionals</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (8 available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('MacBook Pro')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center" alt="Sony Headphones" />
+                        </div>
+                        <div class="product-name">Sony WH-1000XM4</div>
+                        <div class="product-price">₹24,990</div>
+                        <div class="product-description">Premium noise-cancelling headphones</div>
+                        <div class="stock-info stock-low">
+                            <span class="stock-dot"></span>
+                            <span>Low Stock (2 left)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Sony WH-1000XM4')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/mouse.jpg" alt="Mouse" />
+                        </div>
+                        <div class="product-name">Mouse</div>
+                        <div class="product-price">₹4,590</div>
+                        <div class="product-description">120hz Refresh Rate</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (12 available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Mouse')">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electronics Section -->
+            <div class="products-section" id="electronics">
+                <h2 class="section-title">Electronics</h2>
+                <div class="products-grid" id="electronics-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=400&fit=crop&crop=center" alt="iPhone 15 Pro" />
+                        </div>
+                        <div class="product-name">iPhone 15 Pro</div>
+                        <div class="product-price">₹1,29,900</div>
+                        <div class="product-description">Latest Apple smartphone with A17 Pro chip</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (15 available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('iPhone 15 Pro')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop&crop=center" alt="MacBook Pro" />
+                        </div>
+                        <div class="product-name">MacBook Pro</div>
+                        <div class="product-price">₹1,99,900</div>
+                        <div class="product-description">Powerful laptop for professionals</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (8 available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('MacBook Pro')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/head.jpg" alt="Sony Headphones" />
+                        </div>
+                        <div class="product-name">Sony WH-1000XM4</div>
+                        <div class="product-price">₹24,990</div>
+                        <div class="product-description">Premium noise-cancelling headphones</div>
+                        <div class="stock-info stock-low">
+                            <span class="stock-dot"></span>
+                            <span>Low Stock (2 left)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Sony WH-1000XM4')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/Canon.jpg" alt="Canon Camera" />
+                        </div>
+                        <div class="product-name">Canon EOS R5</div>
+                        <div class="product-price">₹3,39,995</div>
+                        <div class="product-description">Professional mirrorless camera</div>
+                        <div class="stock-info stock-out">
+                            <span class="stock-dot"></span>
+                            <span>Out of Stock</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Canon EOS R5')">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appliances Section -->
+            <div class="products-section" id="appliances">
+                <h2 class="section-title">Home Appliances</h2>
+                <div class="products-grid" id="appliances-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&h=400&fit=crop&crop=center" alt="Samsung Refrigerator" />
+                        </div>
+                        <div class="product-name">Samsung Refrigerator</div>
+                        <div class="product-price">₹45,990</div>
+                        <div class="product-description">Double door frost-free refrigerator</div>
+                        <div class="stock-info stock-low">
+                            <span class="stock-dot"></span>
+                            <span>Low Stock (3 left)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Samsung Refrigerator')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&h=400&fit=crop&crop=center" alt="LG Washing Machine" />
+                        </div>
+                        <div class="product-name">LG Washing Machine</div>
+                        <div class="product-price">₹28,990</div>
+                        <div class="product-description">Front load fully automatic washer</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (6 available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('LG Washing Machine')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/ref.jpg" alt="Daikin AC" />
+                        </div>
+                        <div class="product-name">Daikin AC</div>
+                        <div class="product-price">₹42,990</div>
+                        <div class="product-description">1.5 ton split air conditioner</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (10 available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Daikin AC')">Add to cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/micro.jpg" alt="Panasonic Microwave" />
+                        </div>
+                        <div class="product-name">Panasonic Microwave</div>
+                        <div class="product-price">₹12,990</div>
+                        <div class="product-description">Convection microwave oven</div>
+                        <div class="stock-info stock-available">
+                            <span class="stock-dot"></span>
+                            <span>In Stock (18 available)</span>
+                        </div>
+                        <button class="buy-btn" onclick="add('Panasonic Microwave')">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize cart
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Add to cart
+        function add(productName) {
+            let existing = cart.find(item => item.name === productName);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name: productName, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(productName + " added to cart!");
+        }
+
+        // Redirect to cart
+        document.querySelector(".admin-btn").addEventListener("click", function () {
+            window.location.href = "cart.html";
+        });
+    </script>
+
+    <script src="script.js"></script>
+    <script src="search.js"></script>
+</body>
+</html>
